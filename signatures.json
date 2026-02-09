@@ -1,0 +1,46 @@
+{
+    "signatures": [
+        {
+            "id": "1001",
+            "name": "SQL Injection Attempt",
+            "pattern": "(?i)(union select|OR '1'='1|waitfor delay|sleep\\(|select.*from)",
+            "severity": "HIGH",
+            "description": "Detected potential SQL Injection keywords in request."
+        },
+        {
+            "id": "1002",
+            "name": "Cross-Site Scripting (XSS)",
+            "pattern": "(?i)(<script>|javascript:|onerror=|onload=|alert\\()",
+            "severity": "MEDIUM",
+            "description": "Detected potential XSS payload."
+        },
+        {
+            "id": "1003",
+            "name": "Directory Traversal",
+            "pattern": "(\\.\\./\\.\\./|/etc/passwd|win.ini|boot.ini)",
+            "severity": "HIGH",
+            "description": "Detected attempt to access system files via directory traversal."
+        },
+        {
+            "id": "1004",
+            "name": "Command Injection",
+            "pattern": "(?i)(;|\\|\\||&&|\\$\\()",
+            "severity": "CRITICAL",
+            "description": "Detected potential OS command injection characters."
+        },
+        {
+            "id": "1005",
+            "name": "Nmap Scanning User-Agent",
+            "pattern": "(?i)(Nmap Scripting Engine|Nmap)",
+            "severity": "LOW",
+            "description": "Detected Nmap scanner activity."
+        },
+        {
+            "id": "1006",
+            "name": "Nikto Scanner",
+            "pattern": "(?i)Nikto",
+            "severity": "LOW",
+            "description": "Detected Nikto web scanner."
+        }
+    ]
+}
